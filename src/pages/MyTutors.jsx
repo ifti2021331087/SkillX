@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
-import { useLoaderData } from 'react-router-dom';
+import React, { useContext, useEffect, useState } from 'react';
 import BookedTutorCard from '../components/BookedTutorCard';
 import Navbar from '../components/Navbar';
+import { AuthContext } from '../provider/AuthProvider';
 
 const MyTutors = () => {
-    const tutors = useLoaderData();
-    const [tutorList, setTutorList] = useState(tutors);
+    const { user } = useContext(AuthContext);
+    const [tutorList, setTutorList] = useState([]);
+    useEffect(()=>{
+         if (!user?.email) return;
+        // fetch(`http://localhost:5001/myTutors`)
+        fetch(`http://localhost:5001/myTutors?userEmail=${user.email}`)
+            .then(res => res.json())
+            .then(data => setTutorList(data));
+    },[])
     return (
         <div>
             <Navbar></Navbar>

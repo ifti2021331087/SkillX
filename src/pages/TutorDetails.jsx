@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Swal from 'sweetalert2';
+import { AuthContext } from "../provider/AuthProvider";
 const TutorDetails = () => {
     const { ID } = useParams();
     const [tutor, setTutor] = useState(null);
     const [showMore, setShowMore] = useState(false);
+    const {user}=useContext(AuthContext);
+    console.log(user);
+    const userEmail = user?.email;
 
     useEffect(() => {
         fetch(`http://localhost:5001/tutors/id/${ID}`)
@@ -13,9 +17,9 @@ const TutorDetails = () => {
     }, [ID]);
 
     if (!tutor) return <div className="p-10 text-center">Loading...</div>;
-    const { id, name, language, image, country, bio_short } = tutor;
+    const { id, name, language, image, country, bio_short} = tutor;
     const handleAddTutor = () => {
-        const newTutor = { id, name, language, image, country, bio_short };
+        const newTutor = { id, name, language, image, country, bio_short,userEmail};
         fetch('http://localhost:5001/myTutors', {
             method: "POST",
             headers: {

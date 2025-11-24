@@ -6,6 +6,11 @@ import Tutors from "../pages/Tutors";
 import CategoryTutors from "../components/TutorCard";
 import TutorDetails from "../pages/TutorDetails";
 import MyTutors from "../pages/MyTutors";
+import SignIn from "../pages/SignIn";
+import AuthLayout from "../layouts/AuthLayout";
+import SignUp from "../pages/SignUp";
+import PrivateRoute from "./PrivateRoute";
+import BecomeTutor from "../pages/BecomeTutor";
 
 const Router = createBrowserRouter([
     {
@@ -29,15 +34,35 @@ const Router = createBrowserRouter([
             },
             {
                 path: "/tutorDetails/id/:ID",
-                element: <TutorDetails></TutorDetails>
+                element:
+                    <PrivateRoute>
+                        <TutorDetails></TutorDetails>
+                    </PrivateRoute>
 
+            },
+            {
+                path:"/becomeTutor",
+                element:<PrivateRoute><BecomeTutor></BecomeTutor></PrivateRoute>
             },
         ]
     },
     {
-        path:"/myTutors",
-        element:<MyTutors></MyTutors>,
-        loader:()=>fetch('http://localhost:5001/myTutors')
-    }
+        path: "/myTutors",
+        element: <PrivateRoute><MyTutors></MyTutors></PrivateRoute>,
+    },
+{
+    path: "/auth",
+        element: <AuthLayout></AuthLayout>,
+            children: [
+                {
+                    path: "/auth/signIn",
+                    element: <SignIn></SignIn>
+                },
+                {
+                    path: "/auth/signUp",
+                    element: <SignUp></SignUp>
+                }
+            ]
+},
 ]);
 export default Router;

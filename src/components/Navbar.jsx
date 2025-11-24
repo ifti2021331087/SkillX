@@ -1,15 +1,20 @@
-import React from "react";
+import React, { useContext } from "react";
 import { NavLink } from "react-router-dom";
+import { AuthContext } from "../provider/AuthProvider";
 
 const Navbar = () => {
+  const { user, userSignOut } = useContext(AuthContext);
+  // console.log(user);
+  // console.log(user.email);
   const links = (
     <>
       <li><NavLink to="/tutors" className="text-sm font-bold">Find tutors</NavLink></li>
-      <li><NavLink className="text-sm font-bold">Add Tutorials</NavLink></li>
+      <li><NavLink to="/becomeTutor" className="text-sm font-bold">Become a tutor</NavLink></li>
       <li><NavLink className="text-sm font-bold">My Tutorials</NavLink></li>
       <li><NavLink to="/myTutors" className="text-sm font-bold">My booked tutors</NavLink></li>
     </>
   );
+
 
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -30,7 +35,7 @@ const Navbar = () => {
           </ul>
         </div>
 
-        <a className="btn btn-ghost text-xl">SkillX</a>
+        <NavLink to="/" className="text-xl font-bold">SkillX</NavLink>
       </div>
 
       {/* CENTER LINKS */}
@@ -39,32 +44,40 @@ const Navbar = () => {
       </div>
 
       {/* RIGHT SIDE — AVATAR DROPDOWN */}
-      <div className="navbar-end">
-        <div className="dropdown dropdown-end">
-          <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
-            <div className="w-10 rounded-full">
-              <img
-                alt="User avatar"
-                src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-              />
+      {
+        user && user?.email ?
+          <div className="navbar-end">
+            <div className="dropdown dropdown-end">
+              <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+                <div className="w-10 rounded-full">
+                  <img
+                    alt="User avatar"
+                    src={user.photoURL}
+                  />
+                </div>
+              </div>
+
+              <ul
+                tabIndex={-1}
+                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow"
+              >
+                <li>
+                  <a className="justify-between">
+                    Profile
+                    <span className="badge">New</span>
+                  </a>
+                </li>
+                <li><a>Settings</a></li>
+                <li><a onClick={userSignOut}>Logout</a></li>
+              </ul>
             </div>
           </div>
+          :
+          <div className="navbar-end">
+            <NavLink to="/auth/signIn" className="btn btn-info text-shadow-blue-700" >Sign In</NavLink>
+          </div>
 
-          <ul
-            tabIndex={-1}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow"
-          >
-            <li>
-              <a className="justify-between">
-                Profile
-                <span className="badge">New</span>
-              </a>
-            </li>
-            <li><a>Settings</a></li>
-            <li><a>Logout</a></li>
-          </ul>
-        </div>
-      </div>
+      }
 
     </div>
   );
